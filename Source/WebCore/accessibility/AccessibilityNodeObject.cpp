@@ -3954,6 +3954,7 @@ static void appendNameToStringBuilder(StringBuilder& builder, String&& text, boo
 NODELETE static bool displayNeedsSpace(Style::Display display)
 {
     return display == Style::DisplayType::BlockFlow
+        || display == Style::DisplayType::BlockMath
         || display == Style::DisplayType::InlineFlowRoot
         || display == Style::DisplayType::InlineFlex
         || display == Style::DisplayType::InlineGrid

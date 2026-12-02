@@ -51,6 +51,7 @@ NODELETE static void applyUASheetBehaviorsToContext(CSSParserContext& context)
     // FIXME: We should turn all of the features on from their WebCore Settings defaults.
     context.cssAppearanceBaseEnabled = true;
     context.cssRubyDisplayTypesEnabled = true;
+    context.cssDisplayMathEnabled = true;
     context.cssTextTransformMathAutoEnabled = true;
     context.popoverAttributeEnabled = true;
     context.propertySettings.cssInputSecurityEnabled = true;
@@ -124,6 +125,7 @@ CSSParserContext::CSSParserContext(const Settings& settings)
     , cssRandomFunctionEnabled { settings.cssRandomFunctionEnabled() }
     , cssRandomItemFunctionEnabled { settings.cssRandomItemFunctionEnabled() }
     , cssRubyDisplayTypesEnabled { settings.cssRubyDisplayTypesInAuthorStylesEnabled() }
+    , cssDisplayMathEnabled { settings.cssDisplayMathEnabled() }
     , cssTreeCountingFunctionsEnabled { settings.cssTreeCountingFunctionsEnabled() }
     , cssCalcSizeFunctionEnabled { settings.cssCalcSizeFunctionEnabled() }
     , cssFitContentFunctionEnabled { settings.cssFitContentFunctionEnabled() }
@@ -193,6 +195,7 @@ void add(Hasher& hasher, const CSSParserContext& context)
         context.cssRandomFunctionEnabled,
         context.cssRandomItemFunctionEnabled,
         context.cssRubyDisplayTypesEnabled,
+        context.cssDisplayMathEnabled,
         context.cssTreeCountingFunctionsEnabled,
         context.cssCalcSizeFunctionEnabled,
         context.cssFitContentFunctionEnabled,
